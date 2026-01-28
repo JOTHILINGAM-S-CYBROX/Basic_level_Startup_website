@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | TechNova</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .service-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-bottom: 6rem;
+    }
+
+    .service-row.reverse {
+      direction: rtl;
+      /* Simple way to swap columns visually */
+    }
+
+    .service-row.reverse .service-text {
+      direction: ltr;
+      /* Reset text direction */
+    }
+
+    .service-img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      transition: transform 0.5s ease;
+    }
+
+    .service-row:hover .service-img {
+      transform: scale(1.02);
+    }
+
+    .process-steps {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin-top: 4rem;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      z-index: 0;
+    }
+
+    .step {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      flex: 1;
+    }
+
+    .step-icon {
+      width: 80px;
+      height: 80px;
+      background: var(--bg-card);
+      border: 2px solid var(--primary);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 1.5rem;
+      font-size: 1.5rem;
+      color: var(--text-white);
+      transition: all 0.3s ease;
+    }
+
+    .step:hover .step-icon {
+      background: var(--primary);
+      box-shadow: 0 0 20px var(--primary);
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar">
+      <div class="container nav-container">
+          <a href="index.html" class="logo">Tech<span>Nova</span></a>
+          
+          <input type="checkbox" id="menu-toggle" hidden>
+          <label for="menu-toggle" class="menu-icon">
+              <span></span>
+              <span></span>
+              <span></span>
+          </label>
+
+          <ul class="nav-links">
+              <li><a href="index.html" class="active">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="careers.html">Careers</a></li>
+              <li><a href="contact.html">Contact</a></li>
+          </ul>
+          
+          <a href="contact.html" class="cta-btn">Get Started</a>
+      </div>
+  </nav>
+
+  <header class="hero" style="min-height: 50vh;">
+    <div class="container text-center">
+      <h1 style="font-size: 3.5rem; margin-bottom: 1rem;">Our <span class="text-gradient">Services</span></h1>
+      <p style="font-size: 1.2rem; color: var(--text-gray); max-width: 700px; margin: 0 auto;">Comprehensive technology
+        solutions tailored to your business needs.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <!-- Service 1 -->
+      <div class="service-row">
+        <div class="service-text">
+          <i class="fa-solid fa-code" style="font-size: 2.5rem; color: var(--secondary); margin-bottom: 1rem;"></i>
+          <h2 style="font-size: 2rem; margin-bottom: 1rem;">Web Development</h2>
+          <p style="color: var(--text-gray); margin-bottom: 1rem;">We build robust, scalable, and secure web
+            applications. From simple landing pages to complex enterprise platforms, our code is clean, efficient, and
+            future-proof.</p>
+          <ul style="color: var(--text-gray); padding-left: 1.2rem; list-style: disc;">
+            <li>Frontend: React, Vue, Angular</li>
+            <li>Backend: Node.js, Python, Go</li>
+            <li>CMS Solutions & E-commerce</li>
+          </ul>
+        </div>
+        <div>
+          <img
+            src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            alt="Web Dev" class="service-img">
+        </div>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="service-row reverse">
+        <div class="service-text">
+          <i class="fa-solid fa-cloud" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;"></i>
+          <h2 style="font-size: 2rem; margin-bottom: 1rem;">Cloud Architecture</h2>
+          <p style="color: var(--text-gray); margin-bottom: 1rem;">Migrate, optimize, and manage your infrastructure on
+            the cloud. We ensure high availability, security, and cost-efficiency for your deployments.</p>
+          <ul style="color: var(--text-gray); padding-left: 1.2rem; list-style: disc;">
+            <li>AWS, Azure, & Google Cloud</li>
+            <li>Serverless Architectures</li>
+            <li>DevOps & CI/CD Pipelines</li>
+          </ul>
+        </div>
+        <div>
+          <img
+            src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            alt="Cloud" class="service-img">
+        </div>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="service-row">
+        <div class="service-text">
+          <i class="fa-solid fa-mobile-screen"
+            style="font-size: 2.5rem; color: var(--accent); margin-bottom: 1rem;"></i>
+          <h2 style="font-size: 2rem; margin-bottom: 1rem;">Mobile Development</h2>
+          <p style="color: var(--text-gray); margin-bottom: 1rem;">Reach your customers wherever they are with
+            intuitive, high-performance mobile apps for iOS and Android.</p>
+          <ul style="color: var(--text-gray); padding-left: 1.2rem; list-style: disc;">
+            <li>Flutter & React Native</li>
+            <li>Native iOS (Swift) & Android (Kotlin)</li>
+            <li>App Store Optimization</li>
+          </ul>
+        </div>
+        <div>
+          <img
+            src="https://static.vecteezy.com/system/resources/thumbnails/000/523/046/small/app_dev.jpg"
+            alt="Mobile" class="service-img">
+        </div>
+      </div>
+
+      <!-- Service 4 -->
+      <div class="service-row reverse">
+        <div class="service-text">
+          <i class="fa-solid fa-robot" style="font-size: 2.5rem; color: #2ecc71; margin-bottom: 1rem;"></i>
+          <h2 style="font-size: 2rem; margin-bottom: 1rem;">AI & Machine Learning</h2>
+          <p style="color: var(--text-gray); margin-bottom: 1rem;">Unlock the power of data. We implement intelligent
+            algorithms to predict trends, automate tasks, and enhance user experiences.</p>
+          <ul style="color: var(--text-gray); padding-left: 1.2rem; list-style: disc;">
+            <li>Predictive Analytics</li>
+            <li>Natural Language Processing (NLP)</li>
+            <li>Computer Vision</li>
+          </ul>
+        </div>
+        <div>
+          <img
+            src="https://images.unsplash.com/photo-1555255707-c07966088b7b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            alt="AI" class="service-img">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: rgba(255,255,255,0.02);">
+    <div class="container text-center">
+      <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">How We Work</h2>
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-icon"><i class="fa-solid fa-comments"></i></div>
+          <h3>1. Consult</h3>
+          <p style="color: var(--text-gray); font-size: 0.9rem; margin-top: 0.5rem;">Understanding requirements</p>
+        </div>
+        <div class="step">
+          <div class="step-icon"><i class="fa-solid fa-pencil-ruler"></i></div>
+          <h3>2. Design</h3>
+          <p style="color: var(--text-gray); font-size: 0.9rem; margin-top: 0.5rem;">Prototyping & UX</p>
+        </div>
+        <div class="step">
+          <div class="step-icon"><i class="fa-solid fa-code"></i></div>
+          <h3>3. Develop</h3>
+          <p style="color: var(--text-gray); font-size: 0.9rem; margin-top: 0.5rem;">Agile Coding</p>
+        </div>
+        <div class="step">
+          <div class="step-icon"><i class="fa-solid fa-rocket"></i></div>
+          <h3>4. Launch</h3>
+          <p style="color: var(--text-gray); font-size: 0.9rem; margin-top: 0.5rem;">Deployment & Support</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container text-center" style="padding: 2rem 0; border-top: 1px solid rgba(255,255,255,0.1);">
+      <p>&copy; 2026 TechNova Solutions. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+
+</html>

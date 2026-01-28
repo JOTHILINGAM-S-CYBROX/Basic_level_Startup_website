@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers | TechNova</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 200px);
+      /* Fixed height rows */
+      gap: 1rem;
+      margin-bottom: 4rem;
+    }
+
+    .gallery-item {
+      border-radius: 15px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    /* Grid spanning */
+    .gallery-item:nth-child(1) {
+      grid-column: span 2;
+    }
+
+    .gallery-item:nth-child(4) {
+      grid-row: span 2;
+    }
+
+    /* Note: Adjust if we have enough items */
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin: 4rem 0;
+    }
+
+    .benefit-card {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 2rem;
+      border-radius: 15px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: background 0.3s ease;
+    }
+
+    .benefit-card:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .job-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .job-card {
+      background: var(--bg-card);
+      padding: 2rem;
+      border-radius: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+      border: 1px solid transparent;
+    }
+
+    .job-card:hover {
+      transform: translateX(10px);
+      border-color: var(--primary);
+    }
+
+    .tag {
+      background: rgba(108, 99, 255, 0.2);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      color: var(--primary);
+      margin-right: 0.5rem;
+    }
+
+    @media(max-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+
+      .gallery-item:nth-child(1) {
+        grid-column: span 1;
+      }
+
+      .job-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .job-card .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<nav class="navbar">
+    <div class="container nav-container">
+        <a href="index.html" class="logo">Tech<span>Nova</span></a>
+        
+        <input type="checkbox" id="menu-toggle" hidden>
+        <label for="menu-toggle" class="menu-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        
+        <a href="contact.html" class="cta-btn">Get Started</a>
+    </div>
+</nav>
+
+  <header class="hero" style="min-height: 50vh;">
+    <div class="container text-center">
+      <h1 style="font-size: 3.5rem; margin-bottom: 1rem;">Join the <span class="text-gradient">Revolution</span></h1>
+      <p style="font-size: 1.2rem; color: var(--text-gray); max-width: 700px; margin: 0 auto;">Work with the best minds
+        in the industry on projects that matter.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="text-center" style="margin-bottom: 3rem;">
+        <h2 style="font-size: 2.5rem;">Life at TechNova</h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            alt="Meeting">
+        </div>
+        <div class="gallery-item">
+          <img
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMSEhUTEhIVFhUVFxYVFRUVFhUVFhUVFRUXFhUWFRUYHSggGBolGxUVITEhJSkrLi4uFx8zODMtNygtLisBCgoKDg0OGxAQGy0lHyUtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLi0tLS0tLS0tLS0tLS0tLS0tLS0rLS0tLS0tLf/AABEIAKgBLAMBIgACEQEDEQH/xAAcAAACAgMBAQAAAAAAAAAAAAAEBQMGAAECBwj/xAA/EAABBAAEAwYCCAQFBAMAAAABAAIDEQQSITEFQVEGEyJhgZEycQcUI0JSobHBM2Jy0RWCkuHwU6Ky8RYkQ//EABkBAAMBAQEAAAAAAAAAAAAAAAIDBAEABf/EAC8RAAICAQMBBgUEAwEAAAAAAAABAhEDEiExQQQTIjJRYXGRobHwQoHB4TNS8RT/2gAMAwEAAhEDEQA/ALf9JOGz4F5/CWu/Ov3XkvBybaQH22RurJcjvEMtNB52d17l2gw/eYaZnWN9fPKSPzXgWFcAXg5Ph0zgnVp2bXMo4HLeNDTtC+WJ9/bjNv34jcT0oiweaUYbiRZmtkbs2bdtVmFaFtVW4TTtA1hY1zBANv4UznH1jd8O6rxTp3YrF5Rrh+MhvKVpoC2TP5Ho6xsXaeaIi4y1xIe4EEijLh4pT55nAh3skCxKlBS5Gwm48DbHBj2sOWJh3IayWMEGyCS6xW2o6oZ7gwU17w67tjw5lZtKqjYr8r5rjDcQlZVSPAFaBxqhyo2PyTSB3fkUHuIGn2cMh/mNCiRtXzKx3HjgLaQE2bMDmxGpFESMc7ShsadRsAem6hmiyVUjHWLtjjp5G6IKYfVI89HLq2wDFNHpdZgG2eZ128KwYaF5LQ1jCBoe/wArSaJH8RnlWtLYysXKogLJ5BsXfqpG4w2CQ01r4mA+/VH4bs4XDUvBugGiGaxdX4JbA1by3KHxOAbHVYjU1TXxTR+HUZrcKqxWl8+i7vN63+T/AOGxp8NfMmj4s0in4eF2+tOadf6SF19Ywzt4HN/okv8A8guXcIkouEmHeALIbNETVXsSD6Ll/DJmtLnQnKBmJBBAb1NFCs0Hw0MWN87kzIsMf/0kYb5tDgB6IhnDIz8GJjP9YLP1Slr29D7qdhb1PsubQaT9RvHweZurHNPmyQJvwLic8cjY5HuLXaU52avkSq1EwciP0RkMhaWk/dcD+aROqKMa9S84hwXWAHjao8TrR6gH3U3Ch4woP1D/ANBcsMNFIo8Nsp8q9GL2PMaNOOiV4w6hM5EsxA1Ssr2G41uG4NF0hsEEZSZDgXPk5yrMq6WUjBs5pcvapVlLmtjkwTIsLFK8LTQk9RliTiOEzJPNwHNzVoxJAQ3e6qHLFaizFklFbFSxfAntbpqlM+Hc1uoK9IxTvCq5xUgMJ8kNaZUUQzOcdzzfFbqGlNiNXH5qOl6UeCaXJ7rI4EEdRS+enxmLFPZbhT3s8ADnUbFAHdegYfiL2uAzu36lUTtMMmNcddXB2ho69Dy+aZjnqdHnpNIK4lLmwzcz9QAKdhi02NKEw0O1Ksq2twrpMO9nd4ghjjoyaN8Y1zC2k3sdwqkRRoque9MRj2te5Ph4GOHilaw3s5ryK620GvZGt4Le2JwpPTvaOv8AU0D80rAXYakyTfDHquqDcRwWVmvgcKu2Sxu09HKN3Cpg0OML8p2cBY9x80MQtWRsSsWquV8v7O2GmAkIaLFOBtpLpmur+UtGWj+yNxUffeEyt1AFOxDfA4GiS2RocRo0180kix0rayyPAGwDjQ+QTUPZNlfL3ZPNr8Q5rjpXNumw50tdRdgO2LsZhA02xrgGgZs7oyQ4kjw5TqNvNDF5O5J+eqds4bA8kMa/NRLaxGHc2yLG4BNc1PH2ZttnvgdaAjieNP5mzft7rm0vyzFOL9viV8FdsNJ5P2Yc34XSn54aUdPw5up9vNZN2bLb+3jAHN7Jo9OfxM+S1K1ZqyxTqxS0qeMotvA3cpsO75Sj91JhuBTv+BrXV+F7P7pWRqKtlGKWrykcJqiEULN+az/CpmuyuicHVdb6ddFK2MtAJG9/luk2mtiuO3JccFJngjd/LR+YTDhbdUl7NPzQlv4Xn2OqsOCYoZbTHPylkwp0RYSfD4gtRIxqrjkVEMsbsJnKAkGq7diLUZKVkmmHCLQ1wrdFOhMHJpSMVEGmthEtmYspYtWjsGja0SsWixY5GpA8j1G6aluZlFL8bIpZ5Gh8IWQcRxN7JQMYQ5ESgoNzaKhlJydl0IpKg3GcROXYqrcV4m5zSFcaaW7BVrtDCxrCa1Rw8ysKDilVFKkdquLXMp1XGZerElb3LKB4rVb7dQ1M134mhXVnDXDkq/8ASJgyGRPI6j/nugwy8aJZx8IqwXdObID9VBcxpa5xkjykgghp5kEWVX5GUSLBo7jUHzBVi4DiXDIQ+YDIWW2FsjfCbDWitdLJO6R40nvH3vmO7ch02tvLTkvRflREv8jI2hSgLUUTjqGuI8gT+i6ymro11o17pLY9HLgonBEwR53BuZrbIFvOUamrJ6Lufh5FVJCbIHhkbpZqzewXOSTpm0AJ7wqf7NozuaQ7LXfRMuyL8D2E/Cau+Xoh3YOMZQWkl2ltxERBOl6ZfDqeZ/uiScbGHFrnZdDq6J5NeEdfxIJSUlX3M00H4lrwMzSSBWXTBS252nIg1ZGtdVE/grZXWDKKa0+GGG8ri+iRHIMx0Otcvklb+MTig4sOl+KKF15vFqS09dltvHH1RhwzhrVwR6XuRlA1RY4OK3ETc3x9/wChi/gc0bh3b8RVfF3UraN0QQ0np+i5xcGLyAd5iH2ACzJMNHN8QOYa8h52k54i7kGN8OW2tDSdQc1j72m/mQuo+LTDQTyD5SO/ujlxsFBSTXHx6kbVMwoYPHVSsclNFKYfDiHA2HOva7KZxzZoRe7XfqkjCmnD3W2RvkHf6T/ulNDlIsvY+XxyM6tDh/lOv6q4YZefdmcRlxEfR1sPqP70vQoB+ShzR8RSnsFArAoXPpR9+l6qO02FF6kjkQDpl3HKgcjdA3glpGDFJQyRTtKbDK0hUsaYY/ELX1rzQbgVHlK15ZGLFEP+uea1JjjyQIYVsQkru8mze7ijUuKcTqVA82iXYMqMYZxS3GXUNSiuAR4QkjE2dgndELNARyXODCWRCx8xaFW+M4lz9CrRio0gx+FtbjVMcmmio4gaqBMcfBSAIXox3RLJUz2uXCAclVfpEwGfBOcBqwh3psf1V1xbkt4rhe9w8zPxMcPWtElVGaEp6oniXBNm6E1IB/GMWjxVCttd3LjtLAGS0GlpIzG5RNd7HP6FR8NoZwctiiMzC8nK7YdPNH9pWsLWlph+UUD4vcnQ7r1Y7xaPOntNCnB8Smi0jlewWT4XEakAG68gFM3jM4DR30lNIc0ZjQINg189UuW0p44vlDlNrqMcTxqd4IfK5wOhutvbzK7ws7pW906QjYNaIg9zq8XxCjyStYCuWOKVJHa31GEnDNCWGR2gLahkAdYB0PLQonDYFmXYPvUExYgb3oC3QjRQ8J1sudsKynvfKqyeu/RNRAzKAMrHDUENxl1mstAA2oN/JJySa2ZtWrRkOEgoB8cdgVZbi25jW4AbqdztpY8lxLhsI19u7sZfC+LPiB97VwJZYcNNNUuxkLgHu7x+jyGtAmIIJOznDkLOvJQxcMxEpJbDM88yGPdqRepreiD6ptrT4n/AvR4rQ64dxzCYd5fFhZLotBMwdbbv4XsI1oI3/wCYxkU6OWrsU6EVqCB/C8lW38FxDbzQSNoFxzMLfCBZOvkgQVM+x4ZvU9/e2xyySiXcdsYrH2cuWtQe4de2Wjk05obGcXwU1Z4Z9LqnRt+I2dgFUw5StWLsWOO8bXwYazy6j50mBIOVuIB5W5hHqouDyVKBydbfcafslQU+GlyuB6EH2KOOPT1b+Juq0MIZSxwP4HA+xXr2Gw7nNDh94A+4XkU1F7q2Oo9V7X2KkbLgoHbnJlJ82EsP6JeTHqYfeNRAMRhH9EsnY9u4VyxrQ1IeKvGUqbJhSG4szYlEpRMMiEaFNEpXEstDjCutNsM9g3ItII5wwWUsfi87i4+iOEtPQU8esvL5WdQoSW+Spv1ha+tHqmvNfQFdma6lyOVdQ1apD8Wep91A/Gu/EfcrVNehz7O/U9BkcOqkw7AdV5xDiJHuDWudZNbleh8KiyRhtk1zOpTsb1PgnzQ0LkJLEBjYtEzKA4jIAE2aVCIt2VrFc0qxQCMx0+ppL5XaKSMbZ6CdIr/FmJA4p5xWRIX7q2CpC5s90x7dVzANKKmnbZWomJMlbsni6R4TNAYsbLGM+rpGVHWYgkkDXloEfxJ5MTTOcWYaHOKswoEDnV9Vv6QsMY+ISEaZsrx6jX90C9rHYdpP1cFpcDme/O+zzaNP/a9LC7Iu0x3T9xFiizOe7zZOWes22t1pvaiUk8oc6w0N8m3X5qNczVwYsWIrD4F7nAOZIG8yI3OIHkPb3WNpcmpWcYbFPjPge5t1eVxbdbbfM+6fNxGxMo2o5sa7XLrsBprloeSA+od20vb3prQ5oGho18VlzyAQAeR6LvF44i/E8N1DgY4GOvXbLZA019Umb1eUOmtmEsx8chGbJTjf2mKndl8J3rbQEc/jARsYjBdIHYbKWgOI+uOADQBdhoOw5nRL8TxdvP6yQ7cOMTARrdUzzRcWMkljoQzPjdyfi8rSC54cC2gKPiHoUdSrhfn7E0kvf6fyznimOjYXeCBzrzBpixLbzOs6SEZQAKrYgpbDxxzNWw4caBv8IHQfM7poIg97nviw34PtsZYzNIs2XZjv5bqSWMNaXBnDaP4TNKRZ5ZQRX+6HvMae73CSaVJbP3/PoLD2mn2Aibt8MMY2II5eQQWKxrpXl76zO3oBo2rYaJ7iuy1h72yhztSI4cNOWk0Tla4gADTfZRYzgMMADpnYgNcS1pETWWQAfhc6xud+iGObHN2nv8vuN06FSQkzrprkRIcMGvDRMXWe7cSwNy8s7d7+SxksVD7N187fv+SMNOiXDSUvXPopxebDSR/9OQ1/S8Aj88y8g+K3MblaKsXe6u/0V8QLMS+O9JGX/mYdPyJS5IY90eocQBJFdEl4jgnFtBOJJFEDZU80mFC0V6PhklbLPqrm7hXCOMUlPaWQMhc7oPzSpYklY2GWTdFQ4rjLORvqh2OQcd3Z3KKaUrQXp0qMklWmSKOQrlpW6DdRLI9QOcslKm4VD3kjW8r1RqADlSLN2U4XQ7xw1O3kFahooMMAGgBTFURjSPNyTcnbOX4qlXu0uPLYyQdToou1OIkjAcw1rRVUxONfJ8brQSbew7Fj4kERSHKSShJsZQWpZ/DSU4iRMxwGZJkGOltLnIqVCEqihDdnvjZQURCq3wfiTXN1Ivom8WOaOampoXaPN/phwuWeKT8TC31ab/dIuz0jyyRjTJVg1HAyT4hR1dtsrf8AS4A/DRyD7klejmn+wVB7NTjvCC0G2/endA3Q83N332VmDgl7XvAW8WjY15DTJmzHN3jWt3oigPmUCjOLEd66mtbRqmvMjTXMPO429kGmS5Bh5UaU8mLkd8Ujz83OP6lQLaGkw7N2iuHakt3Bp1Z2xm2nwnO5p2zbf2UGHjDjTnBul2QTZ6aJzwqJpLmRh0tAEGOBjnE28+Iy3l5f8ahm6izYqznEFjhmeY3HXLmnkeQByprQCdB05IaHigaAGwQ2Lpzmue7XzLv2TTFcOLwbzinW4TTQMGYsvZg6Vz5+doIcIjLnXiIGNs6Nc6YtHza2tPMocS8NgZHHhkH+NShuRojDay6RR2RVGzls6FaHHMTQaJ3ho2a05QB0AbVBc4TDwEnvZi0VYyRl+pA0N11P+lFB2BbXhxMm92Y4welVmITQHpW1fQhn45iZPjxEp8s7gPYFBvmJ+JxPzJOvqmTsfhwfs8I3T/qSySXodwKHMeynj7QPbmyQ4ZgdyELdPDloXZ5e6S047Qj9kOTvdsUMiJsgEgbkAkD59F00I0cWnyGPvXZCAC0UAQBQuh0AQ7Go2gtgjCCw4dW37IrhONMUscjTRa7fyOhQ0bi3UbqN+yBqxkXTPRJO07wSM6L4Jx8uk8TrtV7A9nXzxskbs8ApvgOxcgIOavdR90y55sVdD0ODHty2VRe0nHRiZAxn8Nh1/md/ZT9oca7DRCOy57/C2t/ZV/A8MkAt5bGNyZHZT6N3PstcXW4nDpbtEz2rTJK3Uz5YGD+I6Q/ytyj/AFOP7Ib6+PusaPNwzn/u09gEtySLFGTOZcQFG2dGQ8Ra7wzNa7o4tuvLSjXyI/ZN4+E4WZtgd2fxROL2j+pjhmA9PVFGUZAT1Q5RX3OvZFYCR0bryn2TrAdl3sdeZsjOTmn9R/uVYYOFNG4R6LJ550hHB2jrcH2KNZ2jj5lN/wDDWfhC2OFs/CPZEsb9Sd5F6FS7RcUbKymqqyFekcb4PGYn00A0SDXMBeY59Fji0yjDkTVGOlQ8i4ldqo5ZNFVjgKyTB8TIhC5dyutQomhdnpsuHjXMbWjmfco3/ApzyA+Z/stjs1NzcB7pHiFXEXdoftcJMzem5h826rzHgkgbKwnKBrZezvAAQdS3mvYpOzrwx9vvwOFV5FeLRTOieSxxa5pIBHt+idhtA5KlGkTcaozOc1wc19ODgwxtOlHK08rBQKaYmN0mHifTvs8zCXPaRWawGM3HxJVadLkDH5a9NjFtaWIQzYKYxY6Np8OHYAdCXukfXiBusw5Cq5pcsWNJqmcnRaeGRknNCCbuzFhWV90AZpSR908ubuq6DnOc/O52Ugtd3s8EA2y0WxjYW7QdT5pZgmsyMDnROJIppM0hF5jRiZQGpGn+6MwmHaHWGy5jZbkwsLBYaXODXS6igR7jfRSNJSd/n7hu62IYuzbnVlla9xIGWNsrtDzzZQOnuuMThMPFlJ79wcLFhkd04XpZIGjh6+SfB7msa1znlzbA+3e9oZfgb3bSIwQ2gasaIzAR4bTvMPHf4sjT7tIo/NMlmSdM3H2XLKOr6FEZGXuIjY46khot5AvS6GtdUZheDYiQhrYJLN1bS0aAk6uobBX4721zcvINDWAf5RWq5xPFCBlz+iXLtPoiiPY21u9ypM7LzjV+Rn9TwT7Ns8kfguyjpNGzxnqAHXtyBq1OZnEmyjeHiiNaPUIJdolew+PY46ab39SuTYaON7mvc45dPwG9OR16rjik+HcAIWltDWyXX5q/cU7MtxbAXmpgPDIOfQP6hVjC9hZ7IkLGAGru78wqo5YyXBBPHoluy2diO0+GZg42SvDXMtpu+RNG/krIztThTo2RpJ2A1JVdwH0dYYQ/aPkcdXWwgewrVUF2IbGCIwWh17m3lvIOd+woJM3XA3FjUyw9p+0HeSudGSNMocNCG8w08r5nnQ9a47G+agEZeMxNDl1Kkiw/R3u0H9dklpdS6FxVR4Om4tx2BI50Dotsx6kGEO5fmI2snT5KycJ4Nh5mg4nExg18PjDm/wCd1D2sLKizZSnFWxFFiLR2GxjmEFpIPUJJNA+ORzB4sri0Obq11GswI0IKJjLuYQShQyM7RbMJ2nlab0PXz+Y5p3hO1zCfESw/6m+x29F513tLvv1yckBLFjlyj1zD8fjdzafNp/YouLjEJ0ztvzNfqvHGYmtipG8RPM/8pH3shL7JD1PX8ViY3tLcw1BG456Khzdg5BrHMHDnf57KvHiGuhJ9a/NGYbtLK3Zxr5fqiWRvoD/59O6YPxTgUsJOYWBzCQYqSlYuJdoZZRlc7TpyVZxg1V+K9O5FkaUgcuXNrm1q1tA2fRxK4cVLS0WpIsGk1Xzzx/Dd3ipWdHuH5r6McxeG/SZhe7x7zydTvcC0cHuchdFK2CLMG4aV2fJ4gXuotDg4A0K3CA4hxN83xBjRpoxjWDS62/qKlgxsbYzGWveHOa57cwa0lt1VCxuo5sc2z3cDGAiqNvPzt3NUNL/YTFO707+oLCzM4C6sgXqas1ZATQ8MiZRlfNqLFQuZenIyVe7dfNAjHy0Gh1AVWUAbEGyQLJsDVRyve/V7nO/qJP6pUlGqTf58x8W+qDIn4drRmjc53O5Q1voGi/zXDsa0PzMjY0VQbRcBoRm8R1OvPTTZCxwE6AEnoAT+iOZweWrMZaPxSFsY/wC4hB4U7/kKpM1JxmY6Z3AdG1GOmzAOWiigD5Xgb2dSbd05m+QHsiW4BgIDp47OwjD5SfVoy/mmGFDGN8JJvm4Ua+XJBKaivChuLFqluyZzJBRDfD1HJMMHJm3Q8Exrdbfi6Ubtnpql1JcZLWiGbrqoXT2VI1ZVGarCmoiKWig43LvdLYyLLlwbiwoAp5Jh4pgMwBPI8x6rzuKQt2TnhvEH9UUMjQnLgUt0FfSJxWWCKONmYNeHB7xsaqmXyvX2Xn/COFT4x+WFl1Wdx0YwHm4/sNSvWIsU2RuWVgcNNHAOHsVPhuFwRtLYomxhxLjkFEk/zeu3JUxnFkctUI6Yo8s4/wAIlw7yx2rQPA4aB7QBqBy80rZiEf2g4XPDiTcjiGm2Pc6zlJseaa4swlkckoa80M2WMRgn+Yi3H0KJxj0CjkntZXPrRtExY09V3miMukYyX8LSdve07PCMDIPBM+F3R4zN/Y/mgcUxveNCb62eqjfiioOIYcxPLcwcBs5t0fcAoZsqzu0E8zYwbIeakFIATLferNBqyBrnKPMgzKuDih1W92Y8qGGcLRkCB75bD03Hj3FZMuwax3ND4h1rQl0Q73K+KpHnSdsjeubW3Li0LCTPpelmVYCsUhpw4Lz/AOkvstJiQ2eGi6MEPaTVtGtgnmNV6EQhsVAHtcw7OBaa6EUtTow8BZwB333n5NH7lER8CYN2k/Mn9ldcX2QfBmMGJDm61HLVg8qd/sq7/iL4m/8A2ITYNWzUEdaXNTGxnjAY+Bx3ZDq6A0opMO+MOc3DRAN2JuQmzWlnX2Vlwc8MjQ5rxryOhtMBgkFvqG2uh55PxGbQOL2gAHKymDlV5QNKQJFu1I1IOc5iRvvz59OS9Ql4Ux4Ic0EHdLMV2PjcPB4T1OqOMkKk/cosjrolxIAAIB38h6dVgfmOjg0VeprbloN0/wCJdlJYxbfGOdf2SB3D33WUo9jE30GGFxgH3uYAHprZPmjMUOfJCYXhDz8Tg0ItzQw92XXpoUnJFcopw5H5ZELCEQJVDIylw80ElqyhOg9sgUrZAlsL0W1iXKNDYzD2SWmGCkopJHLSbcPsoGg9Vlu4dK0hNYx0VawgIT3D4jRbFkuRbiLthgu9AIHiH6KlYrAPAog0vUcQA8JViODZtkcZMzatzzVsZabAVgh4w3u6czxDYgV7qxDsuTuR7Lqfg+Ghbcr2j+oj9Ey2zNUSgcRzzusN9kPHwR55H0tW2bjeEa6mRucObth6DcpNxDtVuIwGj3PsNES19DHKArl4YGfE+j05+yDlaBsT6lRzYxzia0vnzQzvM2mqItyO3SLAbUS7j3WgWEwR2mEWHUeFYmEIVOOCJss2CyYZByspOpdkmxr05iYt2Cvco7WitUlDkfTQK6BUDXrsOUoVkhQ+LkytJ6AqXMlHH8RliefIhcluDKVI8ox/aF/eOF8yl2I4w92hQPEHfaO+ZULnClSxUYLk5mnJ9DaZYPtHLGRTjXQ6hK6XJjS2rHx2L7ge2bDo9vqFYcFxiGTZwXj2Rdsnc3YlL0BHs2JII01Va4hg7Nqo4PtFKz7xI809wvaxrtHhLlBhwaRt2GKU8QwpJsbhWqHGQyDRwC1Nw8O1FFL1ND6TKlDivuv36qSQAjQptjOE3ySXEYB7NrWqmFbSO4QmbTQSFmKrQopmLtDKDDhkiGZ9Ufg8blSRzlpspWaLC10W+Pi6KZxe1TY5iUxwr0uUKNUky14fHkpphsdXmqpBNQRsGLS90dKKY24lj5nAhrsvy3VC41A+yTmceriSrpHNa3PhmPGybDI0KcUeUTB53v5KLuldeL8KGtBVfE4UgqqMlITJUAFayotuGJRcOATKFtioRFSRx0msmHAQ5jRKIDmTYdGROS3vaXbcTSpiTyGE0miRYp9ld4rFkoQuWSZkI0bK0uS5ZmQDD6NZKuxIsWJFA2dd4q72tnqIjqsWIorcGb2PGuJ/GUGXraxMlyNhwaDl0JFpYgDOjIuCtrFhxyWrRCxYtOO453N2KZYTjsjOaxYhcUwk2hzD2q08QQHEePZ9GhbWIFijYTyyoRvkJNqfDyLFiKS2Miw5slhYAtrEmihOyaIIyGSlixLkMiGRToyF6xYgaCTDopEWyRYsQHM4xMBcNklxPDbOyxYnwJ5yNQcKHRc42NrAsWKuJJJ7iWeTVBzSLFioSF2BveonyLFiFhIiLlzaxYgDo0t2sWLjj//Z"
+            alt="Coding">
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            alt="Team Lunch">
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            alt="Workspace">
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            alt="Brainstorming">
+        </div>
+      </div>
+
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <i class="fa-solid fa-heart-pulse" style="font-size: 2rem; color: #ff6b6b; margin-bottom: 1rem;"></i>
+          <h3>Health Insurance</h3>
+          <p style="color: var(--text-gray); font-size: 0.9rem;">Comprehensive medical, dental, and vision coverage.</p>
+        </div>
+        <div class="benefit-card">
+          <i class="fa-solid fa-clock" style="font-size: 2rem; color: #feca57; margin-bottom: 1rem;"></i>
+          <h3>Flexible Hours</h3>
+          <p style="color: var(--text-gray); font-size: 0.9rem;">Work when you're most productive. Remote options
+            available.</p>
+        </div>
+        <div class="benefit-card">
+          <i class="fa-solid fa-graduation-cap" style="font-size: 2rem; color: #48dbfb; margin-bottom: 1rem;"></i>
+          <h3>Learning Budget</h3>
+          <p style="color: var(--text-gray); font-size: 0.9rem;">Annual stipend for courses, conferences, and books.</p>
+        </div>
+        <div class="benefit-card">
+          <i class="fa-solid fa-piggy-bank" style="font-size: 2rem; color: #ff9f43; margin-bottom: 1rem;"></i>
+          <h3>Stock Options</h3>
+          <p style="color: var(--text-gray); font-size: 0.9rem;">Be an owner. Equity packages for all employees.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: rgba(255,255,255,0.02);">
+    <div class="container">
+      <h2 style="font-size: 2.5rem; margin-bottom: 2rem;">Open Positions</h2>
+      <div class="job-list">
+        <!-- Job 1 -->
+        <div class="job-card">
+          <div>
+            <h3 style="margin-bottom: 0.5rem;">Senior Frontend Engineer</h3>
+            <div style="margin-bottom: 0.5rem;">
+              <span class="tag">Engineering</span>
+              <span class="tag">Remote</span>
+            </div>
+            <p style="color: var(--text-gray); font-size: 0.9rem;">React, TypeScript, Performance Optimization</p>
+          </div>
+          <a href="contact.html" class="btn btn-outline" style="border-radius: 5px; padding: 0.5rem 1.5rem;">Apply
+            Now</a>
+        </div>
+
+        <!-- Job 2 -->
+        <div class="job-card">
+          <div>
+            <h3 style="margin-bottom: 0.5rem;">Full Stack Developer</h3>
+            <div style="margin-bottom: 0.5rem;">
+              <span class="tag">Engineering</span>
+              <span class="tag">New York</span>
+            </div>
+            <p style="color: var(--text-gray); font-size: 0.9rem;">Node.js, AWS, Postgres</p>
+          </div>
+          <a href="contact.html" class="btn btn-outline" style="border-radius: 5px; padding: 0.5rem 1.5rem;">Apply
+            Now</a>
+        </div>
+
+        <!-- Job 3 -->
+        <div class="job-card">
+          <div>
+            <h3 style="margin-bottom: 0.5rem;">UX/UI Designer</h3>
+            <div style="margin-bottom: 0.5rem;">
+              <span class="tag">Design</span>
+              <span class="tag">London</span>
+            </div>
+            <p style="color: var(--text-gray); font-size: 0.9rem;">Figma, Prototyping, User Research</p>
+          </div>
+          <a href="contact.html" class="btn btn-outline" style="border-radius: 5px; padding: 0.5rem 1.5rem;">Apply
+            Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="margin-top: auto;">
+    <div class="container text-center" style="padding: 2rem 0; border-top: 1px solid rgba(255,255,255,0.1);">
+      <p>&copy; 2026 TechNova Solutions. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+
+</html>
